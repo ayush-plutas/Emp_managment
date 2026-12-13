@@ -2,7 +2,7 @@ const express = require("express")
 require("dotenv").config();
 const {connectDB} = require("./config/db.config")
 const {sequelize} = require("./config/db.config")
-const empROutes= require('./routes/emp.routes')
+const empRoutes= require('./routes/emp.routes')
 const   cors = require('cors')
 
 const app = express();
@@ -15,7 +15,7 @@ connectDB();
 sequelize.sync();
 
 
-app.use('/api',empROutes)
+app.use('/api',empRoutes)
 
 
 
