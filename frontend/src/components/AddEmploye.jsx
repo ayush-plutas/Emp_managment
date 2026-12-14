@@ -63,6 +63,7 @@ const AddEmploye = ({ onEmployeeAdded }) => {
                 setStatus("active")
 
             } else {
+                console.log('error',data.message)
                 alert(data.message || "Something went wrong");
             }
 

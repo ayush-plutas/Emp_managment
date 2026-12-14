@@ -8,6 +8,11 @@ const createEmploye = async (req, res) => {
     console.log("Create emp details:, ", req.body)
     const { firstName, lastName, email, phone, emergencyContact, status } = req.body;
 
+    //something missed from teh required details
+    if(!firstName || !lastName || !email || !phone || !status){
+       return res.status(400).json({message : "Required details are missing"})
+    }
+
 
     try {
         const employee = await Employee.create({
