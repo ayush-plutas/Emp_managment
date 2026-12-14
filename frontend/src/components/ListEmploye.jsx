@@ -8,11 +8,13 @@ const EmployeList = ({ employees, onRefresh }) => {
     const [isEditing, setIsEditing] = useState(false)
     const [selectedEmploye, setSelectedEmploye] = useState(null)
 
+    const baseUrl = import.meta.env.VITE_BASE_API_URL
+
     const getEmployees = async () => {
 
         try {
             const response = await fetch(
-                "http://localhost:3000/api/getAllEmploye"
+                `${baseUrl}/getAllEmploye`
             );
 
 
@@ -35,7 +37,7 @@ const EmployeList = ({ employees, onRefresh }) => {
             console.log("delete api call");
 
             const response = await fetch(
-                `http://localhost:3000/api/delete/${id}`,
+                `${baseUrl}/delete/${id}`,
                 {
                     method: "DELETE"
                 }
@@ -68,7 +70,7 @@ const EmployeList = ({ employees, onRefresh }) => {
         console.log("update employe funtion hit")
         try {
             const response = await fetch(
-                `http://localhost:3000/api/editEmploye/${selectedEmploye.id}`,
+                `${baseUrl}/editEmploye/${selectedEmploye.id}`,
                 {
                     method: "PATCH",
                     headers: {

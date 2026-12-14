@@ -7,10 +7,13 @@ import EmployeList from './components/ListEmploye'
 function App() {
 
   const [employees, setEmployees] = useState([]);
+ 
+  const baseUrl = import.meta.env.VITE_BASE_API_URL
+
 
 async function getEmployees() {
   try {
-    const response = await fetch("http://localhost:3000/api/getAllEmploye");
+    const response = await fetch(`${baseUrl}/getAllEmploye`);
     const data = await response.json();
     if (response.ok) {
       setEmployees(data.employeslist || []);

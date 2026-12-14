@@ -13,6 +13,10 @@ const AddEmploye = ({ onEmployeeAdded }) => {
 
     const [employes, setEmployes] = useState([]);
 
+    //api url
+    const baseUrl = import.meta.env.VITE_BASE_API_URL
+    console.log(`Api base url is : ${baseUrl}`)
+
     const handleSubmit = async (e) => {
         e.preventDefault();
 
@@ -29,7 +33,7 @@ const AddEmploye = ({ onEmployeeAdded }) => {
 
         try {
             const response = await fetch(
-                "http://localhost:3000/api/createEmploye",
+                `${baseUrl}/createEmploye`,
                 {
                     method: "POST",
                     headers: {
